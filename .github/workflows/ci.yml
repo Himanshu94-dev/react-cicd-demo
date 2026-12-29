@@ -34,3 +34,6 @@ jobs:
 
       - name: Production build
         run: npm run build
+
+      - name: Build Docker image
+        run: docker build -t react-cicd-demo:${{ github.sha }} .
