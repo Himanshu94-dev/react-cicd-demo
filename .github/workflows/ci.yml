@@ -10,7 +10,6 @@ on:
 
 jobs:
   build-and-test:
-    # Keep this name matching your existing branch protection check
     name: Lint, Test and Build
     runs-on: ubuntu-latest
 
@@ -49,6 +48,15 @@ jobs:
 
       - name: Build Docker image
         run: docker build -t react-cicd-demo:${{ github.sha }} .
+
+      - name: Check GitHub OIDC subject format
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          echo "Repository Owner: $GITHUB_REPOSITORY_OWNER"
+          echo "Repository ID: ${{ github.repository_id }}"
+          echo "Owner ID: ${{ github.repository_owner_id }}"
+          echo "Branch: $GITHUB_REF"
+          echo "Expected Subject: repo:${GITHUB_REPOSITORY_OWNER}@${{ github.repository_owner_id }}/${GITHUB_REPOSITORY}@${{ github.repository_id }}:ref:${GITHUB_REF}"
 
       - name: Configure AWS credentials using OIDC
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
