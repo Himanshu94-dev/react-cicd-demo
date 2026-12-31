@@ -10,7 +10,7 @@ on:
 
 jobs:
   build-and-test:
-    name: Lint, Test, Build and Push to ECR
+    name: Lint, Test and Build
     runs-on: ubuntu-latest
 
     permissions:
